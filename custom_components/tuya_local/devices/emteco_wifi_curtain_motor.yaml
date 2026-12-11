@@ -1,0 +1,33 @@
+name: Curtain motor
+products:
+  - id: xyakonle1azq2xgn
+    manufacturer: Emteco
+    model: Wi-Fi curtain motor
+entities:
+  - entity: cover
+    # blind, not curtain: entities set up with loratap_curtain_switch keep
+    # their unique_id (<device_id>-cover_blind) when moved to this config.
+    class: blind
+    dps:
+      - id: 1
+        name: control
+        type: string
+        mapping:
+          - dps_val: open
+            value: open
+          - dps_val: close
+            value: close
+          - dps_val: stop
+            value: stop
+      # No position dp. DP 3 reports the last direction and keeps it after
+      # the motor stops, so it is used as open/closed rather than action
+      # (which would leave the cover stuck in opening/closing).
+      - id: 3
+        name: open
+        type: string
+        optional: true
+        mapping:
+          - dps_val: opening
+            value: true
+          - dps_val: closing
+            value: false
